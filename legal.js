@@ -1,0 +1,1 @@
+const r=document.documentElement,b=document.getElementById('themeToggle');const t=localStorage.getItem('nasrudin-theme');if(t)r.dataset.theme=t;b?.addEventListener('click',()=>{r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';localStorage.setItem('nasrudin-theme',r.dataset.theme)});

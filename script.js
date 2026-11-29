@@ -1,0 +1,13 @@
+const root=document.documentElement,theme=document.getElementById('themeToggle'),menu=document.getElementById('menuToggle'),nav=document.getElementById('navLinks');
+const saved=localStorage.getItem('nasrudin-theme');if(saved)root.dataset.theme=saved;
+theme?.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';localStorage.setItem('nasrudin-theme',root.dataset.theme)});
+menu?.addEventListener('click',()=>nav.classList.toggle('open'));
+document.querySelectorAll('.nav-link').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+const header=document.querySelector('.header');addEventListener('scroll',()=>header.classList.toggle('scrolled',scrollY>20));
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(x=>observer.observe(x));
+const sections=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('.nav-link').forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))}),{rootMargin:'-35% 0px -55% 0px'});document.querySelectorAll('main section[id]').forEach(s=>sections.observe(s));
+const words=['mustaqbal dijitaal ah','fikrado cusub','xalal waxtar leh'];let wi=0;setInterval(()=>{const el=document.getElementById('typed');if(el){wi=(wi+1)%words.length;el.animate([{opacity:1},{opacity:0}],{duration:180,fill:'forwards'}).onfinish=()=>{el.textContent=words[wi];el.animate([{opacity:0},{opacity:1}],{duration:220,fill:'forwards'})}}},2800);
+const tilt=document.querySelector('.tilt');if(tilt&&matchMedia('(hover:hover) and (pointer:fine)').matches){tilt.onmousemove=e=>{let r=tilt.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;tilt.style.transform=`rotateY(${x*7}deg) rotateX(${-y*7}deg)`};tilt.onmouseleave=()=>tilt.style.transform='rotateY(0) rotateX(0)'}
+document.getElementById('year').textContent=new Date().getFullYear();
+document.getElementById('contactForm')?.addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget,n=document.getElementById('formNote');if(!f.reportValidity()){n.textContent='Fadlan hubi meelaha bannaan iyo saxnaanta iimaylka.';n.className='error';return}n.textContent='Foomka waa la hubiyey. Fariin lama dirin: weli laguma xirin adeeg iimayl ama server.';n.className='success'});
+addEventListener('load',()=>document.querySelector('.loader')?.classList.add('done'));
